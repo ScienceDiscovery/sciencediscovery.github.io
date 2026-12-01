@@ -137,7 +137,7 @@ const T = {
     footLinks: [['Documentation', 'docs/index.html'], ['Install', 'docs/getting-started/deployment.html']],
     dl: {
       latest: 'Latest release', notes: 'Release notes', recommended: 'For you', download: 'Download',
-      linux: 'Linux', macos: 'macOS', windows: 'Windows',
+      linux: 'Linux', macos: 'MacOS', windows: 'Windows',
       all: 'All releases on GitHub'
     },
     docs: {
@@ -242,7 +242,7 @@ const T = {
     footLinks: [['文档', 'docs/index.html'], ['安装', 'docs/getting-started/deployment.html']],
     dl: {
       latest: '最新版本', notes: '发布说明', recommended: '为你推荐', download: '下载',
-      linux: 'Linux', macos: 'macOS', windows: 'Windows',
+      linux: 'Linux', macos: 'MacOS', windows: 'Windows',
       all: '在 GitHub 查看全部版本'
     },
     docs: {
@@ -518,27 +518,37 @@ const other = (lang, page) => pathOf(lang === 'zh' ? 'en' : 'zh', page);
 function downloadPanel(lang) {
   const t = T[lang], dl = t.dl;
   // The chip is a bare architecture label: the card already carries a download glyph, so a second
-  // one in front of every build only adds noise.
-  const chip = (b) => {
-    // Windows is distributed outside the GitHub release, so its entry carries no checksum.
+  // one in front of every build only adds noise. The tooltip carries the release checksum.
+  // Build files use platform-specific arch names (x86_64 vs x64, aarch64 vs arm64); the buttons
+  // show the industry-standard pair so the same architecture reads the same on every card.
+  const archLabel = { x64: 'x64', x86_64: 'x64', arm64: 'ARM64', aarch64: 'ARM64' };
+  const chip = (b, tag = 'a') => {
     const tip = b.sha256 ? `${dl.download} · SHA256 ${esc(b.sha256)}` : dl.download;
-    return `<a class="file" href="${esc(b.url)}" title="${esc(tip)}">${esc(b.arch)}</a>`;
+    const label = esc(archLabel[b.arch] || b.arch);
+    return tag === 'a'
+      ? `<a class="file" href="${esc(b.url)}" title="${esc(tip)}">${label}</a>`
+      : `<span class="file" title="${esc(tip)}">${label}</span>`;
   };
-  const chips = (re) => RELEASE.binaries.filter((b) => re.test(b.name)).sort((a, b) => Number(b.arch === 'x86_64') - Number(a.arch === 'x86_64')).map(chip).join('');
   // The tag lives in the Linux card until site.js moves it into whichever card is the visitor's.
+  // A system with a single build turns its whole card into the download link, so anywhere in the
+  // card starts the download; Linux keeps per-architecture chips because it has two builds.
   const card = (os, icon, name, re) => {
-    const rows = chips(re);
-    return `<div class="os" data-os="${os}">
-<div class="ico">${svg(IC[icon], 20)}</div>
+    const builds = RELEASE.binaries.filter((b) => re.test(b.name)).sort((a, b) => Number(b.arch === 'x86_64') - Number(a.arch === 'x86_64'));
+    const whole = builds.length === 1;
+    const rows = builds.map((b) => chip(b, whole ? 'span' : 'a')).join('');
+    const inner = `<div class="ico">${svg(IC[icon], 20)}</div>
 <h3>${name}${os === 'linux' ? ` <span id="recommend-tag" class="hidden">${dl.recommended}</span>` : ''}</h3>
-${rows ? `<div class="files">${rows}</div>` : ''}
-</div>`;
+${rows ? `<div class="files">${rows}</div>` : ''}`;
+    return whole
+      ? `<a class="os" data-os="${os}" href="${esc(builds[0].url)}" title="${esc(dl.download)}">${inner}</a>`
+      : `<div class="os" data-os="${os}">${inner}</div>`;
   };
   return `<div class="dl-reveal" id="download-panel">
 <div class="dl-clip">
 <div class="dl-panel">
 <div class="os-grid" id="downloads">
 ${card('windows', 'windows', dl.windows, /-windows-|-win-/)}
+${card('macos', 'apple', dl.macos, /-mac-|-macos-/)}
 ${card('linux', 'linux', dl.linux, /-linux-/)}
 </div>
 </div>
