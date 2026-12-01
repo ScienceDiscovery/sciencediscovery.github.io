@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { marked, Marked } from 'marked';
 import hljs from 'highlight.js';
 import GithubSlugger from 'github-slugger';
+import { createHash } from 'node:crypto';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -704,27 +705,19 @@ ${footer(lang, pagePath)}
 }
 
 // ---------------------------------------------------------------- write
-// GitHub Pages cannot send server-side redirects, so every generated page becomes a small stub that
-// forwards to the same path on the product site. The canonical tag lets search engines consolidate
-// the old URL with the new one, and the meta refresh also works with scripts disabled.
-const REDIRECT_ORIGIN = 'https://sciencediscovery-ai.com';
-const redirectPage = (url) => `<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>ScienceDiscovery</title>
-<link rel="canonical" href="${url}">
-<meta http-equiv="refresh" content="0;url=${url}">
-<script>location.replace(${JSON.stringify(url)} + location.search + location.hash);</script>
-</head>
-<body><p><a href="${url}">ScienceDiscovery</a></p></body>
-</html>`;
+// GitHub Pages caches assets for minutes: version the local CSS/JS URLs by content so a redeploy is never
+// served as new HTML with stale styles. Mol* ships as a devDependency and is copied in below, so the
+// viewer is served from this origin rather than a CDN.
+const ASSET_V = {};
+for (const f of ['site.css', 'site.js']) ASSET_V[f] = createHash('sha256').update(readFileSync(join(HERE, 'src', f))).digest('hex').slice(0, 10);
+for (const f of ['molstar.css', 'molstar.js']) ASSET_V[f] = createHash('sha256').update(readFileSync(join(ROOT, 'node_modules', 'molstar', 'build', 'viewer', f))).digest('hex').slice(0, 10);
+const versioned = (html) => html.replace(/(src|href|data-viewer-(?:css|lib))="([^"]*?)((?:site|molstar)\.(?:css|js))"/g, (m, attr, dir, f) => `${attr}="${dir}${f}?v=${ASSET_V[f]}"`);
 const SITE_ORIGIN = (process.env.SITE_URL || 'https://sciencediscovery.github.io').replace(/\/$/, '');
 const sitemapPages = []; // populated as pages are written; 404.html and JSON are excluded
 
 function write(p, content, sitemap = true) {
   if (p.endsWith('.html')) {
-    if (p !== '404.html') content = redirectPage(`${REDIRECT_ORIGIN}/${p}`);
+    content = versioned(content);
     if (sitemap && p !== '404.html') sitemapPages.push(p);
   }
   const full = join(DIST, p);
@@ -747,17 +740,7 @@ if (existsSync(join(DOCS, 'examples'))) cpSync(join(DOCS, 'examples'), join(DIST
 // so the browser tab and the header never drift.
 cpSync(join(HERE, 'src', 'media', 'logo', 'favicon.png'), join(DIST, 'favicon.png'));
 write('.nojekyll', '');
-// Unknown URLs land here; keep their path so even a page the build never enumerated forwards to the
-// matching page on the product site instead of its homepage.
-write('404.html', `<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>ScienceDiscovery</title>
-<script>location.replace('${REDIRECT_ORIGIN}' + location.pathname + location.search + location.hash);</script>
-</head>
-<body><p><a href="${REDIRECT_ORIGIN}/">ScienceDiscovery</a></p></body>
-</html>`);
+write('404.html', '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><a href="./">ScienceDiscovery</a>');
 
 const order = DOC_GROUPS.flatMap(([group]) => groupItems(group));
 // Each hidden group pages only against itself, so no pager link sends a reader into it.
