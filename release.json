@@ -1,24 +1,30 @@
 {
-  "version": "0.4.0.rc1",
-  "url": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.0-rc1",
+  "version": "0.4.0",
+  "url": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.0",
   "binaries": [
     {
       "arch": "x64",
-      "name": "ScienceDiscovery-0.4.0.rc1-win-x64-setup.exe",
-      "sha256": "",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0.rc1/ScienceDiscovery-0.4.0.rc1-win-x64-setup.exe"
+      "name": "ScienceDiscovery-0.4.0-win-x64-setup.exe",
+      "sha256": "444ae824485afe23d90c6972cda4f5359fda37842d4f4d095f083b2e28b61b55",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0/ScienceDiscovery-0.4.0-win-x64-setup.exe"
+    },
+    {
+      "arch": "arm64",
+      "name": "ScienceDiscovery-0.4.0-mac-arm64.dmg",
+      "sha256": "9fe2b1dcfeff74c68dac0ba024ac6caad06a68a8af4b5176d2a9ee5950ecc819",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0/ScienceDiscovery-0.4.0-mac-arm64.dmg"
     },
     {
       "arch": "aarch64",
-      "name": "ScienceDiscovery-0.4.0.rc1-linux-aarch64",
-      "sha256": "",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0.rc1/ScienceDiscovery-0.4.0.rc1-linux-aarch64"
+      "name": "ScienceDiscovery-0.4.0-linux-aarch64",
+      "sha256": "f022128de788ed46a722f72f650d374dbf37073c3fd6217f2cdb301fee9b42cd",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0/ScienceDiscovery-0.4.0-linux-aarch64"
     },
     {
       "arch": "x86_64",
-      "name": "ScienceDiscovery-0.4.0.rc1-linux-x86_64",
-      "sha256": "",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0.rc1/ScienceDiscovery-0.4.0.rc1-linux-x86_64"
+      "name": "ScienceDiscovery-0.4.0-linux-x86_64",
+      "sha256": "4cd4540a9ce49babd7658c96b98ab1d5f4a715a19d0eb8d52fcdcb8974b8c27e",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.0/ScienceDiscovery-0.4.0-linux-x86_64"
     }
   ]
 }
