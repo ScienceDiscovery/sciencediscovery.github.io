@@ -137,7 +137,7 @@ const T = {
     footLinks: [['Documentation', 'docs/index.html'], ['Install', 'docs/getting-started/deployment.html']],
     dl: {
       latest: 'Latest release', notes: 'Release notes', recommended: 'For you', download: 'Download',
-      linux: 'Linux', macos: 'MacOS', windows: 'Windows',
+      linux: 'Linux', macos: 'macOS', windows: 'Windows',
       all: 'All releases on GitHub'
     },
     docs: {
@@ -242,7 +242,7 @@ const T = {
     footLinks: [['文档', 'docs/index.html'], ['安装', 'docs/getting-started/deployment.html']],
     dl: {
       latest: '最新版本', notes: '发布说明', recommended: '为你推荐', download: '下载',
-      linux: 'Linux', macos: 'MacOS', windows: 'Windows',
+      linux: 'Linux', macos: 'macOS', windows: 'Windows',
       all: '在 GitHub 查看全部版本'
     },
     docs: {
