@@ -45,7 +45,7 @@ The website owns `site/`, `scripts/`, `release.json`, and the workflow. The docu
 
 ## Releases
 
-`release.json` pins the binaries to [0.2.0](https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/0.2.0), with the SHA256 published by the GitHub Release API. When Windows or macOS builds are released, add entries with a matching `name` (or an explicit `"os"`), a `url`, and `sha256`; the install page presents them automatically. Product documentation is rendered from `main` and can describe changes after that release.
+`release.json` pins the binaries to [0.4.1](https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.1), with the SHA256 published by the GitCode release assets. When Windows or macOS builds are released, add entries with a matching `name` (or an explicit `"os"`), a `url`, and `sha256`; the install page presents them automatically. Product documentation is rendered from `main` and can describe changes after that release.
 
 ## Publishing
 
