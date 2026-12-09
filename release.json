@@ -1,30 +1,30 @@
 {
-  "version": "0.4.1",
-  "url": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.1",
+  "version": "0.4.2",
+  "url": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.2",
   "binaries": [
     {
       "arch": "x64",
-      "name": "ScienceDiscovery-0.4.1-win-x64-setup.exe",
-      "sha256": "0b5d15acd0f605f13ba307f7a42a2785f8d77bfc1f2043b3c4d595d6f6e97d65",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.1/ScienceDiscovery-0.4.1-win-x64-setup.exe"
+      "name": "ScienceDiscovery-0.4.2-win-x64-setup.exe",
+      "sha256": "3deded1f44056353435356d15effe2248d9af86702ddefbb999aeae6ca45e16f",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.2/ScienceDiscovery-0.4.2-win-x64-setup.exe"
     },
     {
       "arch": "arm64",
-      "name": "ScienceDiscovery-0.4.1-mac-arm64.dmg",
-      "sha256": "ca16dcb1baf5a239a9a91a85bae4b103c17538cafd2a460b82f5ee047a524c7d",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.1/ScienceDiscovery-0.4.1-mac-arm64.dmg"
+      "name": "ScienceDiscovery-0.4.2-mac-arm64.dmg",
+      "sha256": "16b0b1ee0c4ed38ed8a5ce6bda3e0b53b660e9e210bfa5bc9cf6518627d49c69",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.2/ScienceDiscovery-0.4.2-mac-arm64.dmg"
     },
     {
       "arch": "aarch64",
-      "name": "ScienceDiscovery-0.4.1-linux-aarch64",
-      "sha256": "8d8765fd9b8a4579b0630d3b456cb1073874c797b491a461e3ab129d8bc7c338",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.1/ScienceDiscovery-0.4.1-linux-aarch64"
+      "name": "ScienceDiscovery-0.4.2-linux-aarch64",
+      "sha256": "e118c3094905e082024a2dabb1ea8127194216a030ca7701c46c655852ab04d3",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.2/ScienceDiscovery-0.4.2-linux-aarch64"
     },
     {
       "arch": "x86_64",
-      "name": "ScienceDiscovery-0.4.1-linux-x86_64",
-      "sha256": "e43a67d38386c9f36b9b1bbb18c810368c65d657988c8239680a1a067c9ae7e8",
-      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.1/ScienceDiscovery-0.4.1-linux-x86_64"
+      "name": "ScienceDiscovery-0.4.2-linux-x86_64",
+      "sha256": "93ac71596b6af96af250b19a986beffd8505af5b5013263738a09dde304c9bb3",
+      "url": "https://gitcode.com/openJiuwen/sciencediscovery/releases/download/0.4.2/ScienceDiscovery-0.4.2-linux-x86_64"
     }
   ]
 }
