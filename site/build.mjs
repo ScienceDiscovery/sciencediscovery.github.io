@@ -136,9 +136,9 @@ const T = {
     footNote: 'ScienceDiscovery is a workflow orchestration tool and does not embed any AI model.',
     footLinks: [['Documentation', 'docs/index.html'], ['Install', 'docs/getting-started/deployment.html']],
     dl: {
-      latest: 'Latest release', notes: 'Release notes', recommended: 'For you', download: 'Download',
+      latest: 'Latest release', recommended: 'For you', download: 'Download',
       linux: 'Linux', macos: 'macOS', windows: 'Windows',
-      all: 'All releases on GitHub'
+      daily: 'Get the daily version'
     },
     docs: {
       title: 'Documentation', menu: 'Menu', on: 'On this page', prev: 'Previous', next: 'Next',
@@ -241,9 +241,9 @@ const T = {
     footNote: 'ScienceDiscovery 仅作为工作流编排工具，不内置任何 AI 模型。',
     footLinks: [['文档', 'docs/index.html'], ['安装', 'docs/getting-started/deployment.html']],
     dl: {
-      latest: '最新版本', notes: '发布说明', recommended: '为你推荐', download: '下载',
+      latest: '最新版本', recommended: '为你推荐', download: '下载',
       linux: 'Linux', macos: 'macOS', windows: 'Windows',
-      all: '在 GitHub 查看全部版本'
+      daily: '获取 daily 版本'
     },
     docs: {
       title: '文档', menu: '目录', on: '本页内容', prev: '上一篇', next: '下一篇',
@@ -552,7 +552,7 @@ ${card('macos', 'apple', dl.macos, /-mac-|-macos-/)}
 ${card('linux', 'linux', dl.linux, /-linux-/)}
 </div>
 </div>
-<div class="ver-row dl-meta">${dl.latest} <b>v${esc(RELEASE.version)}</b> · <a href="${esc(RELEASE.url)}" target="_blank" rel="noopener">${dl.notes}</a> · <a href="${GH}/releases" target="_blank" rel="noopener">${dl.all} →</a></div>
+<div class="ver-row dl-meta">${dl.latest} <a href="${esc(RELEASE.url)}" target="_blank" rel="noopener"><b>v${esc(RELEASE.version)}</b></a> · <a href="${GH}/releases/tag/daily" target="_blank" rel="noopener">${dl.daily} →</a></div>
 </div>
 </div>`;
 }
