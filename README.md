@@ -27,6 +27,10 @@ npm run serve   # http://127.0.0.1:4173/ (refuses to pick another port)
 
 The recording sits in the middle of the homepage and starts on its own: `autoplay muted loop playsinline`, with controls so a visitor can turn the sound on. Safari and Chrome only autoplay muted video, so the `muted` attribute is load-bearing, not cosmetic. The file lives in `site/src/media/` and is copied to `dist/media/`; replace `ScienceDiscovery.mp4` to update the recording.
 
+### Feature screenshots
+
+The four capability sections use `site/src/media/landing/feature-{1..4}-{light,dark}.webp`; English pages use the matching `-en` files. Each file is a 1780×940 export. The page language chooses the base or `-en` set, and the theme toggle chooses light or dark. Replace the files in place; no markup change is needed.
+
 Typography uses Microsoft YaHei first on every page, including headings, with the bundled Manrope and Source Serif 4 webfonts kept as fallbacks for machines without it.
 
 ### Search

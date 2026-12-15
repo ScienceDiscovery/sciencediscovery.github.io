@@ -564,7 +564,9 @@ function home(lang) {
   const r = (p) => rel(pagePath, p);
   const docLink = (k) => rel(pagePath, pathOf(lang, 'docs/' + keyFor(k) + '.html'));
   // Each feature pairs its copy with the product shot drawn for that column. Light and dark have
-  // their own export, so the theme swaps the picture instead of recolouring one.
+  // their own export, so the theme swaps the picture instead of recolouring one. English pages use
+  // English-language captures so the screenshot labels match the surrounding copy.
+  const shot = lang === 'en' ? '-en' : '';
   const feature = (f, i) => `<section class="home-feature${i % 2 ? ' flip' : ''}">
 <div class="feature-copy">
 <span class="chip">${svg(IC[f.ic], 14)}${f.tag}</span>
@@ -573,8 +575,8 @@ function home(lang) {
 <a class="feature-link" href="${docLink(f.doc)}">${t.learn}</a>
 </div>
 <figure class="feature-figure">
-<img class="visual-light" src="${r('media/landing/feature-' + (i + 1) + '-light.webp')}" alt="${esc(f.title)}" width="1780" height="940" loading="lazy" decoding="async">
-<img class="visual-dark" src="${r('media/landing/feature-' + (i + 1) + '-dark.webp')}" alt="" width="1780" height="940" loading="lazy" decoding="async">
+<img class="visual-light" src="${r('media/landing/feature-' + (i + 1) + shot + '-light.webp')}" alt="${esc(f.title)}" width="1780" height="940" loading="lazy" decoding="async">
+<img class="visual-dark" src="${r('media/landing/feature-' + (i + 1) + shot + '-dark.webp')}" alt="" width="1780" height="940" loading="lazy" decoding="async">
 </figure>
 </section>`;
   return head(lang, `${t.name} — ${t.tag}`, pagePath) + `
