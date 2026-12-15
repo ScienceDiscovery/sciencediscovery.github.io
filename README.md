@@ -29,7 +29,7 @@ The recording sits in the middle of the homepage and starts on its own: `autopla
 
 ### Feature screenshots
 
-The four capability sections use `site/src/media/landing/feature-{1..4}-{light,dark}.webp`; English pages use the matching `-en` files. Each file is a 1780×940 export. The page language chooses the base or `-en` set, and the theme toggle chooses light or dark. Replace the files in place; no markup change is needed. The current exports keep the original background gradient, window outlines, and floating cards; only the interface content inside each window is refreshed.
+The four capability sections use `site/src/media/landing/feature-{1..4}-{light,dark}.webp`; English pages use the matching `-en` files. Each file is a 1780×940 export. The page language chooses the base or `-en` set, and the theme toggle chooses light or dark. Replace the files in place; no markup change is needed. The current exports keep the original background gradient and window outlines; only the interface content inside each window is refreshed.
 
 Typography uses Microsoft YaHei first on every page, including headings, with the bundled Manrope and Source Serif 4 webfonts kept as fallbacks for machines without it.
 
