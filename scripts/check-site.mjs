@@ -9,6 +9,11 @@ const failures = []
 function allFiles(path) {
   return readdirSync(path, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? allFiles(join(path, entry.name)) : [join(path, entry.name)])
 }
+function visibleText(node, hidden = false) {
+  if (['pre', 'code', 'script', 'style'].includes(node.tagName)) hidden = true
+  if (node.nodeName === '#text') return hidden ? '' : node.value
+  return (node.childNodes ?? []).map(child => visibleText(child, hidden)).join(' ')
+}
 const pages = new Map()
 function visit(node, fn) {
   fn(node)
@@ -16,8 +21,9 @@ function visit(node, fn) {
 }
 for (const path of allFiles(dist).filter(path => path.endsWith('.html'))) {
   const html = readFileSync(path, 'utf8')
+  const doc = parse(html)
   const ids = new Set(), links = []
-  visit(parse(html), node => {
+  visit(doc, node => {
     const attrs = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]))
     if (attrs.id) ids.add(attrs.id)
     if (node.tagName === 'a' && attrs.href) links.push(attrs.href)
@@ -25,7 +31,10 @@ for (const path of allFiles(dist).filter(path => path.endsWith('.html'))) {
     if (node.tagName === 'script' && attrs.src) links.push(attrs.src)
     if (node.tagName === 'link' && attrs.href) links.push(attrs.href)
   })
-  if (/\/resources\/|\/home\/|\/Users\//i.test(html)) failures.push(`Private reference in ${path.slice(dist.length)}`)
+  // Code samples and external URLs legitimately contain paths such as /api/.../resources/...
+  // and /reference/resources/...; only scan rendered prose for private filesystem paths.
+  const prose = visibleText(doc).replace(/https?:\/\/\S+/g, '')
+  if (/\/resources\/|\/home\/|\/Users\//i.test(prose)) failures.push(`Private reference in ${path.slice(dist.length)}`)
   pages.set(path, { ids, links })
 }
 let checked = 0
