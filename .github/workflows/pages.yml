@@ -21,11 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       # ./docs is a symlink to this checkout of the product repository's docs.
-      # Read the fork this site is maintained against, so documentation edits here go live
-      # without waiting on an upstream merge.
+      # Read the official repository's docs; documentation changes go live after they
+      # land on its main branch.
       - uses: actions/checkout@v5
         with:
-          repository: nanzhaogang/sciencediscovery
+          repository: openJiuwen-ai/sciencediscovery
           ref: main
           path: sciencediscovery
           sparse-checkout: docs
