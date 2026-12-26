@@ -1,30 +1,30 @@
 {
-  "version": "0.4.3",
-  "url": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.3",
+  "version": "0.4.4",
+  "url": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.4",
   "binaries": [
     {
       "arch": "x64",
-      "name": "ScienceDiscovery-0.4.3-win-x64-setup.exe",
-      "sha256": "369eef38bdcdb25c0dc2a16604ae00bf2f5aea6c2a74bfc97f49b6f0e301cb18",
-      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.3/ScienceDiscovery-0.4.3-win-x64-setup.exe"
+      "name": "ScienceDiscovery-0.4.4-win-x64-setup.exe",
+      "sha256": "998a3058b232a05e0a3df65f574da604fa79174ccba0b14c3858cbd496d67c27",
+      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.4/ScienceDiscovery-0.4.4-win-x64-setup.exe"
     },
     {
       "arch": "arm64",
-      "name": "ScienceDiscovery-0.4.3-mac-arm64.dmg",
-      "sha256": "5de9b9a8d1470aea785b139e4c192a60fc3a403e23f279fd039dcb21c672d5a2",
-      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.3/ScienceDiscovery-0.4.3-mac-arm64.dmg"
+      "name": "ScienceDiscovery-0.4.4-mac-arm64-unsigned.dmg",
+      "sha256": "0af75623042ac16425ee291a654ffc00d920d2b47abc49ad8c5d1057c15deb3c",
+      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.4/ScienceDiscovery-0.4.4-mac-arm64-unsigned.dmg"
     },
     {
       "arch": "aarch64",
-      "name": "ScienceDiscovery-0.4.3-linux-aarch64",
-      "sha256": "750ea63e950e4712fe75d240e278da491891d7ff15275b336135431ec089779d",
-      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.3/ScienceDiscovery-0.4.3-linux-aarch64"
+      "name": "ScienceDiscovery-0.4.4-linux-aarch64",
+      "sha256": "32ff8c3b2f68fae963509e2993f7fcd039173b85c37054686d80d0a3f4e655c6",
+      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.4/ScienceDiscovery-0.4.4-linux-aarch64"
     },
     {
       "arch": "x86_64",
-      "name": "ScienceDiscovery-0.4.3-linux-x86_64",
-      "sha256": "c2aa4405bb321634e50aebcd06712def9f28a3ed0afb66d690f9e36c1a600dd0",
-      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.3/ScienceDiscovery-0.4.3-linux-x86_64"
+      "name": "ScienceDiscovery-0.4.4-linux-x86_64",
+      "sha256": "b8b0e622b480521d8cab7e2e735ed578510539d126e49fa265236040af7f9810",
+      "url": "https://sciencediscovery-releases.obs.cn-southwest-2.myhuaweicloud.com/release/0.4.4/ScienceDiscovery-0.4.4-linux-x86_64"
     }
   ]
 }
