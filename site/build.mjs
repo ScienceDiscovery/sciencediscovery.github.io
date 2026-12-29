@@ -45,7 +45,7 @@ const T = {
     name: 'ScienceDiscovery', tag: 'AI research workspace',
     nav: { home: 'Home', docs: 'Documentation' },
     langLabel: '中文',
-    eyebrow: 'Open source · Apache-2.0 · Runs on your machine',
+    eyebrow: 'Open source · Apache-2.0',
     h1: '<span class="h1-brand"><span class="h1-initial">S</span>cience<span class="h1-initial">D</span>iscovery</span><span class="h1-slogan">Your <em>all-in-one</em> AI research workspace</span>',
     lead: 'Papers, code, experiments, conclusions — all in one AI workspace instead of a dozen tools, and every conclusion and every number keeps a traceable record of the data, code and run behind it.',
     ctaDownload: 'Download ScienceDiscovery', ctaGh: 'View on GitHub',
@@ -133,7 +133,6 @@ const T = {
     bandQuick: 'Quick start',
     bandInstall: 'Install',
     learn: 'Learn more →',
-    footNote: 'ScienceDiscovery is a workflow orchestration tool and does not embed any AI model.',
     footLinks: [['Documentation', 'docs/index.html'], ['Install', 'docs/getting-started/deployment.html']],
     dl: {
       latest: 'Latest release', recommended: 'For you', download: 'Download',
@@ -150,7 +149,7 @@ const T = {
     name: 'ScienceDiscovery', tag: 'AI 科研工作台',
     nav: { home: '首页', docs: '文档' },
     langLabel: 'English',
-    eyebrow: '开源 · Apache-2.0 · 全部在你的机器上跑',
+    eyebrow: '开源 · Apache-2.0',
     h1: '<span class="h1-brand"><span class="h1-initial">S</span>cience<span class="h1-initial">D</span>iscovery</span><span class="h1-slogan">你的<em>一站式</em> AI 科研工作站</span>',
     lead: '文献、代码、实验、结论，全部在一个 AI 工作站里完成，不必在十几个工具之间来回搬运；每一条结论、每一个数据都留有出处，随时可以追溯到当时的数据、代码和运行记录。',
     ctaDownload: '下载 ScienceDiscovery', ctaGh: '在 GitHub 查看',
@@ -238,7 +237,6 @@ const T = {
     bandQuick: '快速开始',
     bandInstall: '安装',
     learn: '了解更多 →',
-    footNote: 'ScienceDiscovery 仅作为工作流编排工具，不内置任何 AI 模型。',
     footLinks: [['文档', 'docs/index.html'], ['安装', 'docs/getting-started/deployment.html']],
     dl: {
       latest: '最新版本', recommended: '为你推荐', download: '下载',
@@ -502,7 +500,7 @@ function footer(lang, pagePath) {
     return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
   };
   const links = [...t.footLinks, ['GitHub', GH]].map(link).join('<span class="foot-dot">·</span>');
-  return `<footer class="footer"><div class="wrap"><span>© ScienceDiscovery · Apache-2.0 · ${t.footNote}</span><span class="foot-links">${links}</span></div></footer>`;
+  return `<footer class="footer"><div class="wrap"><span>© ScienceDiscovery · Apache-2.0</span><span class="foot-links">${links}</span></div></footer>`;
 }
 
 const pathOf = (lang, page) => (lang === 'zh' ? 'zh/' : '') + page;
