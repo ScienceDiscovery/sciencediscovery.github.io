@@ -47,7 +47,6 @@ const T = {
     name: 'ScienceDiscovery', tag: 'AI research workspace',
     nav: { home: 'Home', docs: 'Documentation' },
     langLabel: '中文',
-    eyebrow: 'Open source · Apache-2.0',
     h1: '<span class="h1-brand"><span class="h1-initial">S</span>cience<span class="h1-initial">D</span>iscovery</span><span class="h1-slogan">Your <em>all-in-one</em> AI research workspace</span>',
     lead: 'Papers, code, experiments, conclusions — all in one AI workspace instead of a dozen tools, and every conclusion and every number keeps a traceable record of the data, code and run behind it.',
     ctaDownload: 'Download ScienceDiscovery', ctaGh: 'View on GitHub',
@@ -151,7 +150,6 @@ const T = {
     name: 'ScienceDiscovery', tag: 'AI 科研工作台',
     nav: { home: '首页', docs: '文档' },
     langLabel: 'English',
-    eyebrow: '开源 · Apache-2.0',
     h1: '<span class="h1-brand"><span class="h1-initial">S</span>cience<span class="h1-initial">D</span>iscovery</span><span class="h1-slogan">你的<em>一站式</em> AI 科研工作站</span>',
     lead: '文献、代码、实验、结论，全部在一个 AI 工作站里完成，不必在十几个工具之间来回搬运；每一条结论、每一个数据都留有出处，随时可以追溯到当时的数据、代码和运行记录。',
     ctaDownload: '下载 ScienceDiscovery', ctaGh: '在 GitHub 查看',
@@ -593,7 +591,6 @@ ${previewBanner(lang)}${topbar(lang, 'home', pagePath, other(lang, page))}
 <main>
 <section class="home-hero">
 <div class="hero-inner">
-<p class="hero-eyebrow">${svg(IC.flask, 15)}<span>${esc(t.eyebrow)}</span></p>
 <div class="hero-brandline">
 <img class="hero-mark" src="${r('media/logo/mark.svg')}" alt="" width="26" height="30" decoding="async">
 <span class="hero-wordmark">ScienceDiscovery</span>
