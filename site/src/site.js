@@ -6,6 +6,17 @@
   var root = doc.dataset.root || '', prefix = doc.dataset.prefix || '';
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------------- preview banner ---------------- */
+  var previewBanner = $('.preview-banner');
+  if (previewBanner) {
+    var syncPreviewBanner = function () {
+      doc.style.setProperty('--preview-banner-h', previewBanner.getBoundingClientRect().height + 'px');
+    };
+    syncPreviewBanner();
+    window.addEventListener('resize', syncPreviewBanner);
+    if (window.ResizeObserver) new ResizeObserver(syncPreviewBanner).observe(previewBanner);
+  }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   /* ---------------- theme ---------------- */
