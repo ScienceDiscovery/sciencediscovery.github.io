@@ -235,8 +235,6 @@ body.home { background: var(--page); }
     linear-gradient(180deg, #02040a 0%, #040c1e 30%, #071f52 58%, #123f9b 82%, #1556c8 100%);
 }
 .hero-inner { position: relative; z-index: 1; width: var(--landing-container); margin: 0 auto; }
-.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-4); font-size: clamp(14px, .84vw, 16px); }
-.hero-eyebrow svg { flex: none; }
 /* The brand line pairs the mark with the gradient wordmark. The row owns the type size, so the
    icon can be sized in em and the two always scale together; the mark runs a touch larger than
    the cap height so it reads as the logo leading the name. */
