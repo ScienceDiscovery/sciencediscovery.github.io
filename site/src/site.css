@@ -146,6 +146,17 @@ code, pre, kbd { font-family: var(--mono); }
   --shot-shadow: 0 40px 100px rgba(0, 0, 0, .65);
 }
 
+/* ---------- preview notice ---------- */
+.preview-banner {
+  position: relative; z-index: 50;
+  padding: 9px 18px;
+  background: #1d4ed8; color: #fff;
+  font-size: 13px; line-height: 1.5; text-align: center;
+}
+.preview-banner a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.preview-banner a:hover { color: #fff; }
+:root[data-theme="dark"] .preview-banner { background: #2563eb; }
+
 /* ---------- top bar ---------- */
 /* The bar floats over the page instead of sitting flush against it: a rounded, translucent strip
    with a soft shadow, so the hero gradient keeps running behind it. */

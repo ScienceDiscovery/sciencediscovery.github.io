@@ -19,6 +19,8 @@ const REPO = process.env.SITE_REPO || 'openJiuwen-ai/sciencediscovery';
 const BRANCH = process.env.SITE_BRANCH || 'main';
 const GH = `https://github.com/${REPO}`;
 const LANGS = ['en', 'zh'];
+const OFFICIAL_SITE = 'https://sciencediscovery-ai.com/';
+const PREVIEW_SITE = process.env.PREVIEW_SITE === '1';
 
 // The opening block of 1ATP.pdb, shared by both languages: the left column's "file" folds open
 // to the raw record, so the record itself has to be the real one.
@@ -477,6 +479,14 @@ ${extraCss.map((c) => `<link rel="stylesheet" href="${r(c)}">`).join('\n')}
 </head>`;
 }
 
+function previewBanner(lang) {
+  if (!PREVIEW_SITE) return '';
+  const prompt = lang === 'zh'
+    ? '当前页面是预览页面，正式官网请访问 '
+    : 'This page is a preview page. Visit the official website at ';
+  return `<div class="preview-banner" role="note"><span>${prompt}<a href="${OFFICIAL_SITE}" target="_blank" rel="noopener">sciencediscovery-ai.com</a></span></div>\n`;
+}
+
 function topbar(lang, active, pagePath, otherPath) {
   const t = T[lang], x = X[lang];
   const p = (target) => rel(pagePath, (lang === 'zh' ? 'zh/' : '') + target);
@@ -579,7 +589,7 @@ function home(lang) {
 </section>`;
   return head(lang, `${t.name} — ${t.tag}`, pagePath) + `
 <body class="home">
-${topbar(lang, 'home', pagePath, other(lang, page))}
+${previewBanner(lang)}${topbar(lang, 'home', pagePath, other(lang, page))}
 <main>
 <section class="home-hero">
 <div class="hero-inner">
@@ -622,7 +632,7 @@ function legacyRedirect(lang, page, to, nav) {
   const target = rel(pagePath, pathOf(lang, to));
   return head(lang, `${t.nav[nav]} — ${t.name}`, pagePath) + `
 <meta http-equiv="refresh" content="0;url=${target}"></head>
-<body>${topbar(lang, nav, pagePath, other(lang, page))}<main class="redirect"><p><a href="${target}">${t.nav[nav]}</a></p></main>${footer(lang, pagePath)}</body></html>`;
+<body>${previewBanner(lang)}${topbar(lang, nav, pagePath, other(lang, page))}<main class="redirect"><p><a href="${target}">${t.nav[nav]}</a></p></main>${footer(lang, pagePath)}</body></html>`;
 }
 
 // ---------------------------------------------------------------- docs
@@ -676,7 +686,7 @@ function docPage(k, lang, order) {
   const tocHtml = toc.length > 1 ? `<aside class="toc"><b>${dd.on.toUpperCase()}</b>${toc.map((x) => `<a class="l${x.depth}" href="#${x.id}">${x.text}</a>`).join('')}</aside>` : '<aside class="toc"></aside>';
   return head(lang, `${title} — ${t.name}`, pagePath) + `
 <body>
-${topbar(lang, 'docs', pagePath, other(lang, page))}
+${previewBanner(lang)}${topbar(lang, 'docs', pagePath, other(lang, page))}
 <button class="btn small menu-toggle">${dd.menu}</button>
 <div class="docs"><nav class="docs-nav">${nav}</nav>
 <article class="article">${fallback ? `<div class="banner">${dd.onlyOther}</div>` : ''}${html}
@@ -697,7 +707,7 @@ function docsHome(lang, order) {
   const groups = DOC_GROUPS.map(([group]) => `<h2 id="${groupAnchors[group] || group}">${S[group]}</h2><div class="grid">${groupItems(group).map((k) => card(k)).join('')}</div>`).join('');
   return head(lang, `${dd.title} — ${t.name}`, pagePath) + `
 <body>
-${topbar(lang, 'docs', pagePath, other(lang, page))}
+${previewBanner(lang)}${topbar(lang, 'docs', pagePath, other(lang, page))}
 <main class="docs-home"><h1>${dd.title}</h1><p style="color:var(--muted)">${dd.homeIntro}</p>${groups}</main>
 ${footer(lang, pagePath)}
 <script src="${rel(pagePath, 'site.js')}"></script>
@@ -740,7 +750,9 @@ if (existsSync(join(DOCS, 'examples'))) cpSync(join(DOCS, 'examples'), join(DIST
 // so the browser tab and the header never drift.
 cpSync(join(HERE, 'src', 'media', 'logo', 'favicon.png'), join(DIST, 'favicon.png'));
 write('.nojekyll', '');
-write('404.html', '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><a href="./">ScienceDiscovery</a>');
+write('404.html', PREVIEW_SITE
+  ? `<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><link rel="stylesheet" href="site.css"></head><body>${previewBanner('zh')}<a href="./">ScienceDiscovery</a></body></html>`
+  : '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><a href="./">ScienceDiscovery</a>');
 
 const order = DOC_GROUPS.flatMap(([group]) => groupItems(group));
 // Each hidden group pages only against itself, so no pager link sends a reader into it.
