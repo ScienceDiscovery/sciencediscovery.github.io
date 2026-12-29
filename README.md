@@ -41,7 +41,7 @@ The build writes `search-index.json` (English) and `zh/search-index.json` from t
 `docs/` is a committed symlink to `sciencediscovery/docs`, a shallow sparse checkout of the [product repository](https://github.com/openJiuwen-ai/sciencediscovery) (`main`). The website renders the product's own `docs/en` and `docs/zh` and serves their `docs/images` and `docs/examples` assets; nothing is copied or pinned here, so edit documentation upstream only.
 
 - Locally, `npm run build` clones the checkout when it is missing. Run `npm run fetch:docs` to fast-forward it to the latest `main`. The checkout is git-ignored.
-- In CI, `pages.yml` checks the product repository out next to this one. It also runs every six hours, so upstream documentation changes reach the site without a commit here.
+- In CI, `pages.yml` checks the product repository out next to this one. It also runs every six hours, so upstream documentation changes reach the preview site without a commit here.
 - Links that leave the docs tree become links into the product repository. A page that exists in only one language is shown in the other with a notice.
 
 The website owns `site/`, `scripts/`, `release.json`, and the workflow. The documentation sidebar and its reading order are driven by the four product-owned groups in `DOC_GROUPS` in `site/build.mjs`; `developer-docs` is built and linked from the core pages but hidden from the sidebar and index (`DOC_HIDDEN_GROUPS`). New pages in an existing group appear automatically after the curated pages. Because the documentation is not pinned, a renamed upstream page can drop a curated sidebar entry or break a link or anchor: `npm run build` fails on missing links, anchors and local assets, so the scheduled deployment simply keeps the previous site until this repository is fixed.
@@ -52,7 +52,7 @@ The website owns `site/`, `scripts/`, `release.json`, and the workflow. The docu
 
 ## Publishing
 
-`pages.yml` builds from `main` and deploys the artifact with GitHub Pages at <https://sciencediscovery-ai.com/>. Select **GitHub Actions** as the Pages source. Pull requests run the build and link checks without deploying.
+`pages.yml` builds the site for pushes to `main` and `preview`, pull requests, manual runs, and every six hours. Only the `preview` branch (and scheduled documentation refreshes) deploys to GitHub Pages at <https://sciencediscovery.github.io/>, which serves as the preview site. Pushes to `main` keep production at <https://sciencediscovery-ai.com/> up to date through the repository's deployment hook; the workflow's main-branch run only builds and checks the site. Pull requests run the build and link checks without deploying. Select **GitHub Actions** as the Pages source.
 
 ## License
 
