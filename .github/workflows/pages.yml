@@ -1,25 +1,29 @@
 name: Build and deploy website
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   pull_request:
-    branches: [main]
+    branches: [main, preview]
   workflow_dispatch:
   schedule:
-    # Pick up documentation changes from the product repository without a commit here.
+    # Refresh the preview site with documentation changes from the product repository
+    # without a commit here.
     - cron: '17 */6 * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages-${{ github.event_name == 'schedule' && 'refs/heads/preview' || github.ref }}
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Scheduled runs start from the default branch, but GitHub Pages serves preview.
+          ref: ${{ github.event_name == 'schedule' && 'preview' || '' }}
       # ./docs is a symlink to this checkout of the product repository's docs.
       # Read the official repository's docs; documentation changes go live after they
       # land on its main branch.
@@ -34,21 +38,24 @@ jobs:
           node-version: 22
           cache: npm
       # Reads the Pages site this repository deploys to, so the sitemap and robots.txt match it:
-      # <owner>.github.io when the repository is an owner site, otherwise its project path. Only the
-      # main-branch run deploys, and the Pages site has to exist already: enabling it needs a token
-      # with administration/pages write, which GITHUB_TOKEN cannot provide.
+      # <owner>.github.io when the repository is an owner site, otherwise its project path. Only
+      # preview-branch runs and scheduled documentation refreshes deploy to GitHub Pages; main is
+      # production and is deployed to sciencediscovery-ai.com by the repository's deployment hook.
+      # The Pages site has to exist already: enabling it needs a token with administration/pages
+      # write, which GITHUB_TOKEN cannot provide.
       - id: pages
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/preview' || github.event_name == 'schedule')
         uses: actions/configure-pages@v6
       - run: npm ci
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/preview' || github.event_name == 'schedule')
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/preview' || github.event_name == 'schedule')
     needs: build
     runs-on: ubuntu-latest
     permissions:
