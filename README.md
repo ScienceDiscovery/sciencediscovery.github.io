@@ -54,6 +54,8 @@ The website owns `site/`, `scripts/`, `release.json`, and the workflow. The docu
 
 `pages.yml` builds the site for pushes to `main` and `preview`, pull requests, manual runs, and every six hours. Only the `preview` branch (and scheduled documentation refreshes) deploys to GitHub Pages at <https://sciencediscovery.github.io/>, which serves as the preview site. Pushes to `main` keep production at <https://sciencediscovery-ai.com/> up to date through the repository's deployment hook; the workflow's main-branch run only builds and checks the site. Pull requests run the build and link checks without deploying. Select **GitHub Actions** as the Pages source.
 
+Preview deployments set `PREVIEW_SITE=1`, which adds a notice banner linking to the official site on every page. The production build does not set it, so the official site is unchanged. Run `PREVIEW_SITE=1 npm run build` locally to preview the banner.
+
 ## License
 
 [Apache License 2.0](LICENSE).
