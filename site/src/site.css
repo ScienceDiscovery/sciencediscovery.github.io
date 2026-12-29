@@ -147,15 +147,27 @@ code, pre, kbd { font-family: var(--mono); }
 }
 
 /* ---------- preview notice ---------- */
-.preview-banner {
-  position: relative; z-index: 50;
-  padding: 9px 18px;
-  background: #1d4ed8; color: #fff;
-  font-size: 13px; line-height: 1.5; text-align: center;
+:root.preview-site {
+  --preview-banner-h: 56.25px;
+  scroll-padding-top: calc(var(--preview-banner-h) + var(--nav-h) + 20px);
 }
-.preview-banner a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.preview-banner {
+  position: sticky; top: 0; z-index: 100;
+  padding: 13.5px 27px;
+  background: #1d4ed8; color: #fff;
+  font-size: 19.5px; line-height: 1.5; text-align: center;
+}
+.preview-banner a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .preview-banner a:hover { color: #fff; }
 :root[data-theme="dark"] .preview-banner { background: #2563eb; }
+.preview-site .topbar { top: calc(var(--preview-banner-h) + 14px); }
+@media (min-width: 721px) {
+  .preview-site .docs-nav { top: calc(var(--preview-banner-h) + var(--nav-h)); height: calc(100vh - var(--preview-banner-h) - var(--nav-h)); }
+  .preview-site .toc { top: calc(var(--preview-banner-h) + var(--nav-h) + 24px); max-height: calc(100vh - var(--preview-banner-h) - var(--nav-h)); }
+}
+@media (max-width: 720px) {
+  .preview-site .topbar { top: calc(var(--preview-banner-h) + 8px); }
+}
 
 /* ---------- top bar ---------- */
 /* The bar floats over the page instead of sitting flush against it: a rounded, translucent strip

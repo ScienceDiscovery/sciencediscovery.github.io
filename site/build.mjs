@@ -464,7 +464,7 @@ const rootOf = (pagePath) => rel(pagePath, 'index.html').replace(/index\.html$/,
 function head(lang, title, pagePath, desc, extraCss = []) {
   const r = (p) => rel(pagePath, p);
   return `<!doctype html>
-<html lang="${lang}" data-root="${rootOf(pagePath)}" data-prefix="${lang === 'zh' ? 'zh/' : ''}">
+<html lang="${lang}"${PREVIEW_SITE ? ' class="preview-site"' : ''} data-root="${rootOf(pagePath)}" data-prefix="${lang === 'zh' ? 'zh/' : ''}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -751,7 +751,7 @@ if (existsSync(join(DOCS, 'examples'))) cpSync(join(DOCS, 'examples'), join(DIST
 cpSync(join(HERE, 'src', 'media', 'logo', 'favicon.png'), join(DIST, 'favicon.png'));
 write('.nojekyll', '');
 write('404.html', PREVIEW_SITE
-  ? `<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><link rel="stylesheet" href="site.css"></head><body>${previewBanner('zh')}<a href="./">ScienceDiscovery</a></body></html>`
+  ? `<!doctype html><html lang="zh" class="preview-site"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><link rel="stylesheet" href="site.css"></head><body>${previewBanner('zh')}<a href="./">ScienceDiscovery</a></body></html>`
   : '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><a href="./">ScienceDiscovery</a>');
 
 const order = DOC_GROUPS.flatMap(([group]) => groupItems(group));
